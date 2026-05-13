@@ -1,0 +1,59 @@
+name,symbol,asset_class,sub_class,exchange_or_source,region,materiality_tier,rationale
+Nifty 50,NIFTY,Index,Broad Market,NSE,India,T1-HIGH,Primary India equity benchmark; headline risk barometer
+BSE Sensex,SENSEX,Index,Broad Market,BSE,India,T1-HIGH,30-stock India benchmark; cross-check vs. Nifty
+Nifty Bank,BANKNIFTY,Index,Sector,NSE,India,T1-HIGH,Banking sector; rate-sensitive; high option activity
+GIFT Nifty (SGX Nifty),GIFTNIFTY,Futures,Index Futures,NSE IFSC / SGX,India/Singapore,T1-HIGH,Overnight gap indicator for India open; lead signal at 7am
+Nifty IT,NIFTYIT,Index,Sector,NSE,India,T2-MED,IT sector proxy; USD/INR and BFSI capex sensitive
+Nifty Auto,NIFTYAUTO,Index,Sector,NSE,India,T2-MED,Auto sector; commodity + demand cycle proxy
+Nifty FMCG,NIFTYFMCG,Index,Sector,NSE,India,T2-MED,Consumer staples; rural demand + inflation proxy
+Nifty Metal,NIFTYMETAL,Index,Sector,NSE,India,T2-MED,Metals + mining; China demand + commodity price proxy
+Nifty Pharma,NIFTYPHARMA,Index,Sector,NSE,India,T2-MED,Pharma; USFDA + USD/INR sensitive
+Nifty Energy,NIFTYENERGY,Index,Sector,NSE,India,T2-MED,Energy sector; crude price + subsidy policy proxy
+Nifty Realty,NIFTYREALTY,Index,Sector,NSE,India,T3-LOW,Real estate; interest rate + domestic capex proxy
+India VIX,INDIAVIX,Volatility,Implied Vol,NSE,India,T2-MED,India options implied volatility; fear gauge; >20 = elevated
+S&P 500,SPX,Index,Broad Market,NYSE/CBOE,USA,T1-HIGH,Primary US equity benchmark; global risk appetite
+Nasdaq 100,NDX,Index,Tech/Growth,Nasdaq,USA,T1-HIGH,US tech bellwether; AI/chip narrative; risk-on proxy
+Dow Jones Industrial Average,DJI,Index,Blue Chip,NYSE,USA,T2-MED,US cyclical proxy; less relevant than SPX for India
+Russell 2000,RUT,Index,Small Cap,NYSE,USA,T2-MED,US domestic economy proxy; risk appetite gauge
+CBOE VIX,VIX,Volatility,Implied Vol,CBOE,USA,T1-HIGH,Global fear gauge; >25 = stress; >35 = crisis; direct India impact
+FTSE 100,UKX,Index,Broad Market,LSE,UK,T2-MED,UK market; relevant for Tata Motors (JLR) / Infosys UK revenue
+DAX 40,DAX,Index,Broad Market,Frankfurt,Germany,T2-MED,EU industrial proxy; European growth signal
+Nikkei 225,NKY,Index,Broad Market,TSE,Japan,T2-MED,Asian risk proxy; JPY correlation; BOJ policy signal
+Hang Seng Index,HSI,Index,Broad Market,HKEX,Hong Kong,T1-HIGH,China proxy; key for metals/commodities India P&L; FII risk-off
+Shanghai Composite,SHCOMP,Index,Broad Market,SSE,China,T1-HIGH,Direct China macro signal; commodity demand driver
+KOSPI,KOSPI,Index,Broad Market,KRX,South Korea,T2-MED,Asian tech and auto proxy; chip/memory supply signal
+ASX 200,AS51,Index,Broad Market,ASX,Australia,T2-MED,Iron ore + coal proxy; AUD as commodity currency signal
+Taiwan Weighted,TWII,Index,Broad Market,TWSE,Taiwan,T2-MED,TSMC-heavy; semiconductor supply chain signal
+USD/INR,USDINR,Currency,EM FX,NSE/RBI,India,T1-HIGH,Most critical FX for India; import cost + IT revenue + FII flow
+DXY (Dollar Index),DXY,Currency,Dollar Index,ICE,Global,T1-HIGH,EM capital flow driver; inverse correlation with INR and commodities
+EUR/USD,EURUSD,Currency,Major FX,Forex,Global,T2-MED,ECB policy signal; European growth; India IT Europe revenue
+GBP/USD,GBPUSD,Currency,Major FX,Forex,Global,T2-MED,UK macro; JLR (Tata Motors) FX exposure
+USD/JPY,USDJPY,Currency,Major FX,Forex,Global,T2-MED,BOJ policy; yen carry trade unwind = global risk-off
+USD/CNY,USDCNY,Currency,EM FX,PBoC/Forex,China,T1-HIGH,China FX policy; competitive devaluation risk for India exports
+AUD/USD,AUDUSD,Currency,Commodity FX,Forex,Australia,T2-MED,Commodity cycle proxy; iron ore and coal signal
+USD/KRW,USDKRW,Currency,EM FX,Forex,South Korea,T2-MED,Asian EM stress signal; tech supply chain proxy
+US 10Y Treasury Yield,US10Y,Rates,Government Bond,FRED/Bloomberg,USA,T1-HIGH,Global risk-free rate anchor; FII flows into India; valuation multiple driver
+US 2Y Treasury Yield,US2Y,Rates,Government Bond,FRED/Bloomberg,USA,T1-HIGH,Fed policy expectations; inverted curve = recession signal
+US 10Y-2Y Spread,US10Y2Y,Rates,Yield Curve,FRED,USA,T1-HIGH,Recession predictor; banking sector stress indicator
+India 10Y G-Sec Yield,IND10Y,Rates,Government Bond,RBI/NSE,India,T1-HIGH,RBI policy transmission; cost of capital for Indian companies; gilt pressure
+RBI Repo Rate,RBIREPO,Rates,Policy Rate,RBI,India,T1-HIGH,Primary monetary policy lever; NIM for banks; EMI for NBFCs
+Fed Funds Rate,FEDFUNDS,Rates,Policy Rate,US Federal Reserve,USA,T1-HIGH,Global liquidity driver; EM capital flows; USD strength
+Brent Crude Oil,BRENTOIL,Commodity,Energy,ICE,Global,T1-HIGH,India imports ~85% of crude; direct inflation + CAD + OMC subsidy impact
+WTI Crude Oil,WTIOIL,Commodity,Energy,NYMEX,Global,T1-HIGH,US crude benchmark; spread vs. Brent signals refining economics
+Natural Gas (Henry Hub),NATGAS,Commodity,Energy,NYMEX,USA,T2-MED,LNG import price signal for India; power sector cost
+Gold (Spot),XAUUSD,Commodity,Precious Metal,LBMA/COMEX,Global,T2-MED,Safe haven; inflation hedge; India import duty + CAD impact; jewellery demand
+Silver (Spot),XAGUSD,Commodity,Precious Metal,LBMA/COMEX,Global,T2-MED,Industrial + precious; solar panel demand; electronics supply
+Copper (LME 3M),COPPER,Commodity,Base Metal,LME,Global,T1-HIGH,Global growth proxy (Dr. Copper); EV + renewable energy demand; China proxy
+Aluminium (LME),ALUMINIUM,Commodity,Base Metal,LME,Global,T2-MED,Auto + packaging sector; energy-intensive; power cost sensitive
+Zinc (LME),ZINC,Commodity,Base Metal,LME,Global,T2-MED,Galvanised steel demand; auto + construction proxy
+Iron Ore (62% Fe CFR China),IRONORE,Commodity,Ferrous,SGX/Platts,Global,T1-HIGH,China steel demand proxy; direct input for Tata Steel / JSW Steel
+Coking Coal (Premium HCC),COKINGCOAL,Commodity,Ferrous Raw Material,Platts/globalCOAL,Global,T1-HIGH,Steel production cost; Tata Steel / JSW Steel / SAIL margin driver
+Thermal Coal (Newcastle),THERMALCOAL,Commodity,Energy Coal,ICE/globalCOAL,Global,T2-MED,Power generation cost; Coal India e-auction premium benchmark
+Crude Palm Oil (BMD),CPO,Commodity,Agri,Bursa Malaysia,Global,T2-MED,India largest importer; edible oil inflation; FMCG input cost
+Wheat (CBOT),WHEAT,Commodity,Agri,CBOT,Global,T2-MED,Food inflation; India MSP policy context; export ban/allow decisions
+Soybean (CBOT),SOYBEAN,Commodity,Agri,CBOT,Global,T2-MED,Edible oil + animal feed; India crushing industry; inflation
+Cotton (ICE),COTTON,Commodity,Agri,ICE,Global,T2-MED,Textile sector input cost; India export competitiveness
+Apple Inc,AAPL,Equity,US Tech,Nasdaq,USA,T2-MED,iPhone supply chain (India manufacturing); consumer tech demand signal
+NVIDIA Corp,NVDA,Equity,US Tech / AI,Nasdaq,USA,T2-MED,AI capex cycle bellwether; data centre demand; chip policy signal
+Taiwan Semiconductor,TSM,Equity,Semiconductors,NYSE (ADR),Taiwan,T2-MED,Global chip supply chain; AI capex; tech sector earnings signal
+JPMorgan Chase,JPM,Equity,US Banking,NYSE,USA,T2-MED,Global banking health; credit conditions; investment banking cycle

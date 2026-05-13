@@ -1,0 +1,372 @@
+# sources.yml
+# Curated source registry for daily market intelligence.
+# Tiered by reliability: official > verified_news > social_unverified
+# Use source_tier tags in every brief citation.
+
+# ─────────────────────────────────────────────
+# TIER 1: OFFICIAL — Exchange filings, regulatory orders,
+#         central bank circulars, government releases.
+#         Cite with: filing type + date + URL/reference number.
+# ─────────────────────────────────────────────
+
+official_india_exchange:
+
+  - name: NSE India — Corporate Filings
+    url: https://www.nseindia.com/companies-listing/corporate-filings-announcements
+    what_to_track: Board meeting outcomes, financial results, shareholding disclosures, insider trading, bulk/block deals
+    frequency: Intraday (filings appear real-time)
+    priority: critical
+
+  - name: NSE India — Bulk & Block Deals
+    url: https://www.nseindia.com/market-data/block-deal
+    what_to_track: Large institutional transactions >0.5% float; promoter activity
+    frequency: Daily (post-market)
+    priority: high
+
+  - name: BSE India — Corporate Announcements
+    url: https://www.bseindia.com/corporates/ann.html
+    what_to_track: All exchange-mandated disclosures; cross-check with NSE
+    frequency: Intraday
+    priority: critical
+
+  - name: BSE India — Results Calendar
+    url: https://www.bseindia.com/corporates/ResultCalendar.aspx
+    what_to_track: Upcoming quarterly earnings dates
+    frequency: Weekly check
+    priority: high
+
+  - name: NSE India — Results Calendar
+    url: https://www.nseindia.com/companies-listing/corporate-filings-financial-results
+    what_to_track: Upcoming quarterly earnings dates; cross-check with BSE
+    frequency: Weekly check
+    priority: high
+
+  - name: SEBI — Official Orders & Circulars
+    url: https://www.sebi.gov.in/legal/orders.html
+    what_to_track: Enforcement orders, new regulations, investigation outcomes, scheme approvals
+    frequency: Daily check
+    priority: critical
+
+  - name: SEBI SCORES — Investor Complaints
+    url: https://scores.sebi.gov.in/
+    what_to_track: Systemic complaint patterns against covered companies
+    frequency: Weekly check
+    priority: medium
+
+  - name: RBI — Press Releases & Circulars
+    url: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx
+    what_to_track: Monetary policy decisions, banking sector regulations, forex interventions, NBFC rules
+    frequency: Daily check on MPC weeks; otherwise weekly
+    priority: critical
+
+  - name: RBI — Monetary Policy Committee Decisions
+    url: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx
+    what_to_track: Repo rate, stance, inflation/growth projections
+    frequency: 6x per year (bimonthly)
+    priority: critical
+
+  - name: MCA21 — Ministry of Corporate Affairs Filings
+    url: https://www.mca.gov.in/
+    what_to_track: Director changes, shareholding structure, charges, annual returns
+    frequency: Ad hoc
+    priority: medium
+
+  - name: MOSPI — Ministry of Statistics
+    url: https://mospi.gov.in/
+    what_to_track: CPI, WPI, GDP, IIP releases
+    frequency: Monthly (per release calendar)
+    priority: high
+
+  - name: Ministry of Finance — India
+    url: https://www.finmin.nic.in/
+    what_to_track: Budget documents, fiscal data, divestment announcements, GST data
+    frequency: Ad hoc; monthly for GST
+    priority: high
+
+  - name: DPIIT — FDI Data
+    url: https://dpiit.gov.in/
+    what_to_track: FDI inflows by sector; policy approvals for foreign investment
+    frequency: Quarterly
+    priority: medium
+
+  - name: CMIE — Prowess / Economic Outlook
+    url: https://www.cmie.com/
+    what_to_track: Corporate financial database; macro forecasts (subscription)
+    frequency: Ongoing
+    priority: medium
+
+# ─────────────────────────────────────────────
+# TIER 2: VERIFIED NEWS — Established outlets with named
+#         journalists. Cite with: author + headline + date + URL.
+# ─────────────────────────────────────────────
+
+india_business_news:
+
+  - name: Economic Times — Markets
+    url: https://economictimes.indiatimes.com/markets
+    what_to_track: Breaking company news, broker upgrades/downgrades, FII/DII data, earnings previews
+    reliability_note: High volume; verify ET Exclusive stories against BSE/NSE before acting
+    priority: high
+
+  - name: Mint (Livemint)
+    url: https://www.livemint.com/
+    what_to_track: In-depth company analysis, macroeconomic policy, RBI/SEBI coverage
+    reliability_note: Generally well-sourced; strong on policy and banking
+    priority: high
+
+  - name: Business Standard
+    url: https://www.business-standard.com/
+    what_to_track: Corporate news, macro data, banking regulation
+    reliability_note: Strong editorial standards; good for institutional perspective
+    priority: high
+
+  - name: Financial Express
+    url: https://www.financialexpress.com/
+    what_to_track: Manufacturing, auto, infrastructure, government policy
+    reliability_note: Strong on sector-specific industrial reporting
+    priority: medium
+
+  - name: The Hindu BusinessLine
+    url: https://www.thehindubusinessline.com/
+    what_to_track: Agriculture, commodities, southern India companies, PSU coverage
+    reliability_note: Strong on agri and commodity chains
+    priority: medium
+
+  - name: Moneycontrol
+    url: https://www.moneycontrol.com/
+    what_to_track: Market data, earnings, broker reports, interview snippets
+    reliability_note: Fast but mixed accuracy — cross-verify broker call stories
+    priority: medium
+
+  - name: CNBC TV18
+    url: https://www.cnbctv18.com/
+    what_to_track: Live market updates, management interviews, earnings previews/reviews
+    reliability_note: Good for management soundbites; transcript quality varies
+    priority: medium
+
+  - name: BQ Prime (Bloomberg Quint)
+    url: https://www.bqprime.com/
+    what_to_track: Bloomberg-quality reporting for India; strong on macro and financials
+    reliability_note: High reliability; Bloomberg-licensed content
+    priority: high
+
+  - name: Zee Business
+    url: https://www.zeebiz.com/
+    what_to_track: Hindi-language market coverage; retail investor sentiment
+    reliability_note: Lower reliability for institutional use; good for sentiment only
+    priority: low
+
+global_news:
+
+  - name: Bloomberg
+    url: https://www.bloomberg.com/markets
+    what_to_track: Global macro, M&A, Fed/ECB/BOJ commentary, company earnings, commodity moves
+    reliability_note: Gold standard; subscription required for full access
+    priority: critical
+
+  - name: Reuters — Business & Finance
+    url: https://www.reuters.com/business/finance/
+    what_to_track: Breaking corporate news, central bank actions, geopolitical events affecting markets
+    reliability_note: High reliability; strong on regulatory and central bank coverage
+    priority: critical
+
+  - name: Financial Times
+    url: https://www.ft.com/
+    what_to_track: Global corporate strategy, European markets, emerging markets, long-form analysis
+    reliability_note: High reliability; strong on geopolitics + corporate governance
+    priority: high
+
+  - name: Wall Street Journal
+    url: https://www.wsj.com/
+    what_to_track: US earnings, Fed coverage, corporate strategy, technology sector
+    reliability_note: High reliability; strongest on US corporate and regulatory news
+    priority: high
+
+  - name: CNBC — Markets
+    url: https://www.cnbc.com/markets/
+    what_to_track: US pre-market, real-time market commentary, earnings reactions
+    reliability_note: Good for speed; TV-format commentary — verify before quoting
+    priority: medium
+
+  - name: Barron's
+    url: https://www.barrons.com/
+    what_to_track: In-depth stock analysis, sector outlooks, weekend edition for setup
+    reliability_note: High quality; useful for contrarian signals
+    priority: medium
+
+  - name: MarketWatch
+    url: https://www.marketwatch.com/
+    what_to_track: US market data, earnings scorecard, economic calendar
+    reliability_note: Reliable for data; commentary quality varies
+    priority: medium
+
+macro_sources:
+
+  - name: US Federal Reserve — Press Releases
+    url: https://www.federalreserve.gov/newsevents/pressreleases.htm
+    what_to_track: FOMC decisions, dot plot, Beige Book, Fed speeches
+    frequency: 8x FOMC per year + ad hoc speeches
+    priority: critical
+
+  - name: US Bureau of Labor Statistics
+    url: https://www.bls.gov/
+    what_to_track: Non-farm payrolls, CPI, PPI, unemployment rate
+    frequency: Monthly (per release calendar)
+    priority: critical
+
+  - name: US Bureau of Economic Analysis
+    url: https://www.bea.gov/
+    what_to_track: GDP (advance, preliminary, final), PCE inflation, personal income
+    frequency: Quarterly (GDP) + monthly (PCE)
+    priority: high
+
+  - name: US Census Bureau
+    url: https://www.census.gov/economic-indicators/
+    what_to_track: Retail sales, durable goods orders, housing starts
+    frequency: Monthly
+    priority: high
+
+  - name: FRED — St. Louis Fed Database
+    url: https://fred.stlouisfed.org/
+    what_to_track: Historical macro data; yield curves; M2; credit spreads; custom series
+    frequency: Continuous
+    priority: high
+
+  - name: CME FedWatch Tool
+    url: https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html
+    what_to_track: Market-implied Fed rate probabilities by meeting date
+    frequency: Daily
+    priority: high
+
+  - name: European Central Bank
+    url: https://www.ecb.europa.eu/press/pr/html/index.en.html
+    what_to_track: ECB rate decisions, APP/PEPP adjustments, Eurozone CPI
+    frequency: 8x per year + ad hoc
+    priority: medium
+
+  - name: Bank of Japan
+    url: https://www.boj.or.jp/en/
+    what_to_track: Yield Curve Control decisions; yen interventions; BOJ policy pivot signals
+    frequency: 8x per year + ad hoc
+    priority: medium
+
+  - name: IMF — World Economic Outlook
+    url: https://www.imf.org/en/Publications/WEO
+    what_to_track: Global growth forecasts; EM risk assessments; India outlook
+    frequency: Semi-annual (April + October)
+    priority: medium
+
+  - name: World Bank — India Economic Data
+    url: https://data.worldbank.org/country/india
+    what_to_track: Long-term development indicators; poverty; FDI; trade balance
+    frequency: Quarterly
+    priority: low
+
+  - name: BIS — Quarterly Review
+    url: https://www.bis.org/publ/qtrpdf/r_qt_intro.htm
+    what_to_track: Global credit conditions; EM capital flows; dollar funding stress
+    frequency: Quarterly
+    priority: medium
+
+  - name: EIA — Energy Information Administration
+    url: https://www.eia.gov/
+    what_to_track: US crude inventories (weekly); global oil demand/supply balance; nat gas storage
+    frequency: Weekly (inventory); monthly (STEO)
+    priority: high
+
+  - name: OPEC Monthly Oil Market Report
+    url: https://www.opec.org/opec_web/en/publications/338.htm
+    what_to_track: OPEC+ production levels; demand forecasts; supply cuts compliance
+    frequency: Monthly
+    priority: high
+
+# ─────────────────────────────────────────────
+# TIER 3: SOCIAL & UNVERIFIED — Use as lead generation only.
+#         NEVER treat as confirmed fact. Label all output
+#         with [UNVERIFIED — LEAD ONLY].
+# ─────────────────────────────────────────────
+
+social_sources:
+
+  - name: Twitter/X — Finance Accounts
+    url: https://x.com/
+    what_to_track: Breaking news leaks; analyst commentary; management soundbites; market rumors
+    key_handles_to_follow:
+      - "@RBI (official)"
+      - "@SEBI_India (official)"
+      - "@NSEIndia (official)"
+      - "@BSEIndia (official)"
+      - "@Bloomberg"
+      - "@Reuters"
+      - "@livemint"
+      - "Key India market journalists (curate personally)"
+    reliability_note: "[UNVERIFIED — LEAD ONLY] unless from official verified handles"
+    priority: low
+
+  - name: StockTwits
+    url: https://stocktwits.com/
+    what_to_track: Retail sentiment on US stocks; unusual options activity chatter
+    reliability_note: "[UNVERIFIED — SENTIMENT ONLY] — useful for contrarian signal"
+    priority: low
+
+  - name: Reddit — r/IndiaInvestments
+    url: https://www.reddit.com/r/IndiaInvestments/
+    what_to_track: Retail investor mood; emerging narratives; IPO sentiment
+    reliability_note: "[UNVERIFIED — SENTIMENT ONLY]"
+    priority: low
+
+  - name: Telegram — India Finance Channels
+    url: N/A (curate your own list)
+    what_to_track: Rumored block deals; management commentary leaks; results previews
+    reliability_note: "[HIGH NOISE — UNVERIFIED — LEAD ONLY] — frequently manipulative; never cite"
+    priority: low
+
+  - name: Reddit — r/stocks / r/wallstreetbets
+    url: https://www.reddit.com/r/stocks/
+    what_to_track: US retail sentiment; meme stock signals; options flow narratives
+    reliability_note: "[UNVERIFIED — SENTIMENT ONLY]"
+    priority: low
+
+# ─────────────────────────────────────────────
+# EARNINGS CALENDARS
+# ─────────────────────────────────────────────
+
+earnings_calendar_sources:
+
+  - name: NSE India — Financial Results Calendar
+    url: https://www.nseindia.com/companies-listing/corporate-filings-financial-results
+    what_to_track: India quarterly earnings dates; filter by NIFTY 50 / coverage list
+    frequency: Daily check during earnings season
+    priority: critical
+
+  - name: BSE India — Results Calendar
+    url: https://www.bseindia.com/corporates/ResultCalendar.aspx
+    what_to_track: BSE-listed earnings dates; cross-check with NSE
+    frequency: Daily check during earnings season
+    priority: high
+
+  - name: Earnings Whispers (US)
+    url: https://www.earningswhispers.com/
+    what_to_track: US earnings dates; whisper numbers vs. consensus; estimate revisions
+    frequency: Daily during US earnings season (Jan/Apr/Jul/Oct)
+    priority: high
+
+  - name: Seeking Alpha Earnings Calendar
+    url: https://seekingalpha.com/earnings/earnings-calendar
+    what_to_track: US and global earnings calendar; estimate vs. actual tracker
+    frequency: Daily during earnings season
+    priority: medium
+
+  - name: Bloomberg Earnings Calendar
+    url: https://www.bloomberg.com/markets/earnings-calendar
+    what_to_track: Comprehensive global earnings; EPS/revenue consensus
+    reliability_note: Subscription required
+    frequency: Daily during earnings season
+    priority: high
+
+  - name: Refinitiv / LSEG Eikon Calendar
+    url: https://www.lseg.com/en/data-analytics/financial-data/eikon-trading-software
+    what_to_track: Professional-grade earnings and economic calendar; consensus estimates
+    reliability_note: Subscription required
+    frequency: Daily
+    priority: medium
