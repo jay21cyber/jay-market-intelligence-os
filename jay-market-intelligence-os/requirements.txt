@@ -1,0 +1,26 @@
+# Core dependencies
+requests>=2.28.0
+beautifulsoup4>=4.11.0
+feedparser>=6.0.0
+
+# Data processing
+pandas>=1.5.0
+numpy>=1.23.0
+
+# Optional: For enhanced market data fetching (upgrade for production)
+# yfinance>=0.2.0  # Yahoo Finance data
+# alpha-vantage>=2.3.1  # Alpha Vantage API
+# investing-pandas>=0.0.1  # Investing.com scraping
+
+# Optional: For database caching
+# sqlalchemy>=2.0.0
+# psycopg2-binary>=2.9.0  # PostgreSQL
+
+# Optional: For Slack/email notifications
+# slack-sdk>=3.19.0
+# python-dotenv>=0.20.0
+
+# Development
+pytest>=7.2.0
+black>=22.10.0
+flake8>=5.0.0

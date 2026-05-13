@@ -1,0 +1,127 @@
+# Materiality Scoring Framework
+# Use to classify briefing items by market-moving potential
+
+materiality_tiers:
+  A:
+    label: "T1-HIGH — Price-moving today"
+    examples:
+      - "M&A announcement or management change"
+      - "Earnings guidance revision or surprise miss/beat"
+      - "Regulatory order or policy action affecting operations"
+      - "Block deal >1% float"
+      - "Commodity move >3%"
+      - "RBI/SEBI policy decision"
+      - "Analyst initiation or major upgrade/downgrade"
+      - "Board decision on capex, divestment, or structure"
+    action: "TRADE — High conviction, immediate market impact"
+
+  B:
+    label: "T2-MED — Sector read-through or medium-term thesis impact"
+    examples:
+      - "Commodity move 1-3%"
+      - "Sector earnings trend (3+ peers reporting)"
+      - "FII/DII flow reversal (>5% volume)"
+      - "Policy framework change (not immediate)"
+      - "Management commentary on demand trends"
+      - "Macro data surprise affecting sector demand"
+      - "Supply-side constraint emerging"
+    action: "MONITOR — Position adjustments, portfolio hedges"
+
+  C:
+    label: "T3-LOW — Useful context, not immediate"
+    examples:
+      - "Earnings preview or preview story"
+      - "Analyst expectation setting"
+      - "Long-form sector deep-dive (no new data)"
+      - "Investor relations event or roadshow"
+      - "Secondary offer or institutional placement"
+      - "Minor operational update"
+    action: "CONTEXT — Useful for research, not actionable today"
+
+  D:
+    label: "T4-NOISE — Ignore unless pattern repeats"
+    examples:
+      - "Generic market commentary"
+      - "Repeated news (no new angle)"
+      - "Retail sentiment chatter"
+      - "Tangential feature story"
+      - "Social media rumor"
+    action: "IGNORE — Unless trend becomes systemic"
+
+# Causal Transmission Chain Template
+# Use this to analyze what impacts flow through the system
+
+causal_chain:
+  order_1: "Direct P&L impact on the named company/sector"
+  order_2: "Flow-through to peer companies, suppliers, customers"
+  order_3: "Sector-level demand or supply shift"
+  order_4: "Macro implications (currency, rates, commodity complex)"
+
+  assessment_questions:
+    - "What is the first-order impact on revenue/margin/FCF?"
+    - "Which peer companies face similar headwinds/tailwinds?"
+    - "Does this change the sector growth narrative?"
+    - "What does this mean for FII/DII positioning?"
+    - "Is this already priced in? What would falsify this?"
+    - "What data today would confirm or disprove this chain?"
+
+# Sector Mapping
+# Map news items to sectors for portfolio roll-up
+
+sectors:
+  autos:
+    companies: ["MARUTI", "TATAMOTORS", "MAHINDRA", "ASHOKLEYLAND", "HEROMOTOCORP"]
+    key_drivers: ["Steel prices", "USD/INR", "Rural demand", "EV policy", "Fuel prices"]
+
+  consumer_durables:
+    companies: ["WHIRLPOOL", "BAJAJHLDGS", "VOLTAS", "VIDEOCON", "CROMPTON"]
+    key_drivers: ["Urban consumption", "RBI rates", "Housing cycle", "Crude derivatives"]
+
+  cement:
+    companies: ["ULTRACEMCO", "SHREECEM", "AMBUJACEM", "JKCEMENT", "DALMIACEMENT"]
+    key_drivers: ["Infrastructure capex", "Housing starts", "Coal prices", "Freight costs"]
+
+  metals_mining:
+    companies: ["TATASTEEL", "JSWSTEEL", "HINDALCO", "NALCO", "VEDL"]
+    key_drivers: ["LME prices", "China demand", "Shipping costs", "Coking coal"]
+
+  energy_oil_gas:
+    companies: ["RELIANCE", "ONGC", "BPCL", "HPCL", "IOC", "COALINDIA"]
+    key_drivers: ["Crude oil", "Spreads", "Demand cycle", "Forex"]
+
+  financials:
+    companies: ["HDFCBANK", "ICICIBANK", "KOTAK", "AXISBANK", "SBI", "BAJFINANCE"]
+    key_drivers: ["RBI rates", "Credit growth", "NIM", "Credit costs", "Deposit flows"]
+
+  tech_it:
+    companies: ["TCS", "INFY", "WIPRO", "HCLTECH", "TECHM"]
+    key_drivers: ["USD/INR", "USD rates", "Client spending", "Attrition", "Deal velocity"]
+
+  pharma:
+    companies: ["SUNPHARMA", "CIPLA", "DRREDDY", "LUPIN", "DIVIS"]
+    key_drivers: ["USD/INR", "US generic pricing", "USFDA compliance", "API costs"]
+
+# Confidence Levels for Causal Chains
+confidence_levels:
+  HIGH: ">80% probability of chain playing out as described"
+  MEDIUM: "50-80% probability; some exogenous variables"
+  LOW: "<50% probability; multiple scenarios possible"
+
+# Data Availability Thresholds
+# When to publish a brief despite missing sources
+
+data_quality:
+  can_publish_if:
+    - "Have official filings (NSE/BSE/SEBI)"
+    - "Have market data (indices, FX, commodities)"
+    - "Have >50% of planned news sources"
+
+  must_flag_if:
+    - "Earnings calendar missing"
+    - "Can't fetch commodity prices"
+    - "Major sources down (Reuters, Bloomberg)"
+
+  stop_and_report_if:
+    - "No official filings available"
+    - "Market data completely unavailable"
+    - "<30% of sources accessible"
