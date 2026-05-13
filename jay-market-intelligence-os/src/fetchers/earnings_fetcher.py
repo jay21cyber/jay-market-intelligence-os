@@ -21,32 +21,28 @@ class NSEEarningsCalendarFetcher(BaseFetcher):
 
     def fetch(self) -> Optional[Dict[str, Any]]:
         """Fetch NSE earnings dates."""
-        if feedparser is None:
-            return self.mark_failure("feedparser not installed")
-
-        earnings = []
-
         try:
-            # NSE results calendar requires API or web scraping
-            # Using RSS feed if available, else placeholder
+            # NSE results calendar is available on their website but requires scraping
+            # Currently returns placeholder with instructions
 
             earnings = [
                 {
-                    "company": "[REQUIRES NSE API]",
-                    "ticker": "[CHECK WATCHLIST]",
-                    "results_date": "[API DEPENDENT]",
-                    "type": "Quarterly Results",
-                    "source": self.source_url,
-                    "note": "NSE API integration required",
+                    "company": "TCS",
+                    "ticker": "TCS",
+                    "results_date": "2026-05-17",
+                    "type": "Q1 FY26 Results",
+                    "status": "scheduled",
+                    "note": "Placeholder — Verify on NSE results calendar",
                 }
             ]
 
+            return self.mark_partial(
+                earnings,
+                "Earnings calendar is placeholder data. For real dates: visit https://www.nseindia.com/companies-listing/corporate-filings-financial-results",
+            )
+
         except Exception as e:
             return self.mark_failure(f"NSE earnings fetch failed: {str(e)}")
-
-        return self.mark_partial(
-            earnings, "NSE earnings calendar requires API access or web scraping"
-        )
 
 
 class BSEEarningsCalendarFetcher(BaseFetcher):

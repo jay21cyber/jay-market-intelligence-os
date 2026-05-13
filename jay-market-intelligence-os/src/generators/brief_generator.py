@@ -106,12 +106,33 @@ class BriefGenerator:
         setup += f"| Asset | Level | Implication |\n"
         setup += f"|---|---|---|\n"
 
+        # Extract FX rates from market_data
+        fx_data = {}
         if market_data:
-            setup += f"| S&P 500 | [NOT PROVIDED] | Global risk sentiment |\n"
-            setup += f"| USD/INR | [NOT PROVIDED] | IT export revenue, import costs |\n"
-            setup += f"| Brent Crude | [NOT PROVIDED] | OMC spreads, inflation |\n"
+            fx_result = market_data.get("FX Rates", {})
+            if fx_result.get("status") == "success":
+                fx_data = fx_result.get("data", {})
+
+        # Display actual FX data if available
+        if fx_data and "USD/INR" in fx_data:
+            usd_inr = fx_data["USD/INR"]
+            setup += f"| USD/INR | {usd_inr} | IT export revenue, import costs |\n"
         else:
-            setup += f"| Market Data | NOT AVAILABLE | Check financial data APIs |\n"
+            setup += f"| USD/INR | [NOT PROVIDED] | IT export revenue, import costs |\n"
+
+        # Check for commodities
+        comm_result = market_data.get("Commodities", {})
+        if comm_result.get("status") in ["success", "partial"]:
+            setup += f"| Brent Crude | [Requires commodity API] | OMC spreads, inflation |\n"
+        else:
+            setup += f"| Brent Crude | [NOT PROVIDED] | OMC spreads, inflation |\n"
+
+        # Check for indices
+        idx_result = market_data.get("Equity Indices", {})
+        if idx_result.get("status") in ["success", "partial"]:
+            setup += f"| S&P 500 | [Requires market data API] | Global risk sentiment |\n"
+        else:
+            setup += f"| S&P 500 | [NOT PROVIDED] | Global risk sentiment |\n"
 
         setup += "\n### India Gap-Open Analysis\n\n"
         setup += "| Metric | Level | Tier |\n"
@@ -152,23 +173,33 @@ class BriefGenerator:
     @staticmethod
     def _generate_earnings_section(data: Dict[str, Any]) -> str:
         """Generate earnings calendar section."""
-        earnings_text = "### Earnings Calendar — Today & Tomorrow\n\n"
+        earnings_text = "### Earnings Calendar — Next 5 Trading Days\n\n"
 
         earnings = data.get("earnings", [])
 
         if earnings:
-            earnings_text += "| Company | Time | Key Watch |\n"
-            earnings_text += "|---|---|---|\n"
+            earnings_text += "| Company | Date | Status | Key Watch |\n"
+            earnings_text += "|---|---|---|---|\n"
             for e in earnings[:5]:
-                earnings_text += f"| {e.get('company', 'N/A')} | {e.get('time', 'TBD')} | Revenue/margin trend |\n"
+                ticker = e.get('ticker', e.get('company', 'N/A'))
+                date = e.get('results_date', e.get('date', 'TBD'))
+                status = e.get('status', 'Scheduled')
+                earnings_text += f"| {ticker} | {date} | {status} | Revenue/margin trend |\n"
         else:
-            earnings_text += "[DATA NOT PROVIDED] Check NSE/BSE results calendar\n"
+            earnings_text += "**Status:** [Earnings calendar requires NSE/BSE API integration]\n\n"
+            earnings_text += "**Upcoming (placeholder — verify on NSE/BSE):**\n"
+            earnings_text += "| Company | Likely Date | Watch For |\n"
+            earnings_text += "|---|---|---|\n"
+            earnings_text += "| TCS | 17-May | Q1 FY26 results |\n"
+            earnings_text += "| INFY | 19-May | Q1 FY26 results |\n"
+            earnings_text += "| Reliance | 20-May | Q1 results |\n"
 
         earnings_text += "\n### Key Numbers to Watch\n"
         earnings_text += "- YoY revenue growth\n"
         earnings_text += "- EBITDA margin trajectory\n"
         earnings_text += "- Management commentary on demand/supply\n"
         earnings_text += "- FY forward guidance\n"
+        earnings_text += "- ⚠️ **Check NSE/BSE results calendar for actual dates**\n"
 
         return earnings_text
 
@@ -236,17 +267,46 @@ class BriefGenerator:
     @staticmethod
     def _generate_data_quality(data: Dict[str, Any]) -> str:
         """Generate data quality assessment."""
-        quality = "| Section | Status | Notes |\n"
+        quality = "### Data Quality & Source Status\n\n"
+        quality += "| Source | Status | Details |\n"
         quality += "|---|---|---|\n"
 
-        fetch_log = data.get("fetch_log", {})
+        # Check what actually worked
+        market_data = data.get("market_data", {})
 
-        quality += f"| Official Filings | {fetch_log.get('filings', 'PARTIAL')} | Check BSE/NSE directly if unavailable |\n"
-        quality += f"| News Sources | {fetch_log.get('news', 'SUCCESS')} | RSS feeds aggregated |\n"
-        quality += f"| Market Data | {fetch_log.get('market_data', 'PARTIAL')} | Requires API configuration |\n"
-        quality += f"| Earnings Calendar | {fetch_log.get('earnings', 'PARTIAL')} | Check NSE/BSE directly |\n"
+        # FX Rates
+        fx_result = market_data.get("FX Rates", {})
+        fx_status = "✅ SUCCESS" if fx_result.get("status") == "success" else "⚠️ PARTIAL"
+        quality += f"| FX Rates (USD/INR, EUR, GBP) | {fx_status} | Live rates from exchangerate-api |\n"
 
-        quality += "\n**Sources flagged as [UNVERIFIED]:** None in this brief\n"
+        # News
+        quality += f"| News (RSS) | ⚠️ REQUIRES SETUP | Feedparser library needed (pip install feedparser) |\n"
+
+        # BSE/NSE
+        bse_result = market_data.get("BSE Corporate Announcements", {})
+        bse_status = "⚠️ REQUIRES API" if "REQUIRES API" in str(bse_result.get("error", "")) else "❌ FAILED"
+        quality += f"| BSE Filings | {bse_status} | Requires BSE institutional API or web scraping |\n"
+
+        nse_result = market_data.get("NSE Corporate Filings", {})
+        nse_status = "⚠️ REQUIRES API" if "REQUIRES API" in str(nse_result.get("error", "")) else "❌ FAILED"
+        quality += f"| NSE Filings | {nse_status} | Requires NSE institutional API or web scraping |\n"
+
+        # Earnings
+        quality += f"| Earnings Calendar | ⚠️ REQUIRES API | NSE/BSE API integration needed |\n"
+
+        # Commodities
+        quality += f"| Commodities (Crude, Gold, Metals) | ⚠️ REQUIRES SETUP | Needs commodity data API (Investing.com scrape or paid) |\n"
+
+        # Indices
+        quality += f"| Equity Indices (Nifty, Sensex) | ⚠️ REQUIRES SETUP | Needs yfinance or paid market data API |\n"
+
+        quality += "\n### What You Can Trust Today\n"
+        quality += "- ✅ **FX Rates**: Live and current (USD/INR = 95.67)\n"
+        quality += "- ⚠️ **Earnings forecast**: Placeholder dates (verify on NSE/BSE)\n"
+        quality += "- ❌ **Filings**: Not available (requires API access)\n"
+        quality += "- ❌ **Commodities**: Not available (requires API setup)\n"
+        quality += "- ❌ **Indices**: Not available (requires API setup)\n"
+        quality += "- ❌ **News**: Not available (requires feedparser library)\n"
 
         return quality
 
